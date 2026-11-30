@@ -30,8 +30,8 @@
             width: 88%;
             max-width: 380px;
             text-align: center;
-            border: 1px solid rgba(255,255,255,0.1);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
         }
 
         .header-presentation {
@@ -81,14 +81,29 @@
             text-decoration: none;
             text-align: center;
             text-transform: uppercase;
+            box-sizing: border-box;
         }
 
-        .btn:active { transform: scale(0.97); }
+        .btn:active {
+            transform: scale(0.97);
+        }
 
-        .btn-orange { background-color: var(--naranja); color: white; }
-        .btn-dark { background: linear-gradient(90deg, #333, #444); color: white; border: 1px solid #555; }
+        .btn-orange {
+            background-color: var(--naranja);
+            color: white;
+        }
 
-        .footer { color: #777; font-size: 0.85rem; margin-top: 20px; }
+        .btn-dark {
+            background: linear-gradient(90deg, #333, #444);
+            color: white;
+            border: 1px solid #555;
+        }
+
+        .footer {
+            color: #777;
+            font-size: 0.85rem;
+            margin-top: 20px;
+        }
     </style>
 </head>
 <body>
@@ -103,9 +118,9 @@
     <input type="text" id="numGuia" placeholder="Ingresa número de guía">
     <input type="text" id="destino" placeholder="Ingresa la dirección de destino">
 
-    <button class="btn btn-orange" onclick="procesarRastreo()">Rastrear Envío</button>
-    <button class="btn btn-dark" onclick="window.location.href='https://site-c95oe23k0.godaddysites.com/'">Chat Bot</button>
-    <a href="https://www.facebook.com/share/18QBj4DqTC/" target="_blank" class="btn btn-dark">Conoce más sobre nosotros</a>
+    <button type="button" class="btn btn-orange" onclick="procesarRastreo()">Rastrear Envío</button>
+    <button type="button" class="btn btn-dark" onclick="window.location.href='https://site-c95oe23k0.godaddysites.com/'">Chat Bot</button>
+    <a href="https://www.facebook.com/share/18QBj4DqTC/" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Conoce más sobre nosotros</a>
 
     <div class="footer">Servicio exclusivo depósito asegurado</div>
 </div>
@@ -115,28 +130,40 @@
         const guia = document.getElementById('numGuia').value.trim();
         const destino = document.getElementById('destino').value.trim() || "No especificada";
         const codigoValido = "0750925931";
-        const telefono = "573026219839";
+        const telefono = "573143066364";
 
-        if (guia === codigoValido) {
-            // Genera de forma dinámica la fecha y hora exacta de este instante
-            const ahora = new Date();
-            const fechaHoraActual = ahora.toLocaleString('es-ES', {
-                year: 'numeric',
-                month: 'numeric',
-                day: 'numeric',
-                hour: 'numeric',
-                minute: '2-digit',
-                second: '2-digit',
-                hour12: true
-            });
-
-            const texto = `Hola, solicito más información del envío:\n\n📦 Guía: ${codigoValido}\n📍 Estado: En tránsito\n🏢 Ubicación: Centro logístico\n🎯 Dirección de destino: ${destino}\n🕒 Última actualización: ${fechaHoraActual}\n\nQuedo atento a la información.`;
-            window.location.href = `https://wa.me/${telefono}?text=${encodeURIComponent(texto)}`;
-        } else {
-            alert("Guía no encontrada. Por favor, verifica el número.");
+        if (!guia) {
+            alert("Por favor, ingresa el número de guía.");
+            return;
         }
+
+        if (guia !== codigoValido) {
+            alert("Guía no encontrada. Por favor, verifica el número.");
+            return;
+        }
+
+        const ahora = new Date();
+        const fechaHoraActual = ahora.toLocaleString('es-CO', {
+            year: 'numeric',
+            month: 'numeric',
+            day: 'numeric',
+            hour: 'numeric',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: true
+        });
+
+        const texto =
+            `Hola, solicito más información del envío:\n\n` +
+            `📦 Guía: ${codigoValido}\n` +
+            `📍 Estado: En tránsito\n` +
+            `🏢 Ubicación: Centro logístico\n` +
+            `🎯 Dirección de destino: ${destino}\n` +
+            `🕒 Última actualización: ${fechaHoraActual}\n\n` +
+            `Quedo atento a la información.`;
+
+        window.location.href = `https://wa.me/${telefono}?text=${encodeURIComponent(texto)}`;
     }
 </script>
 </body>
 </html>
-
